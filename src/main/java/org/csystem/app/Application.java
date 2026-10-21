@@ -1,10 +1,10 @@
 package org.csystem.app;
 
-import org.csystem.app.streams.OrderedAndUnordered;
+import org.csystem.app.streams.DistinctEx;
 
 class Application {
     public static void run(String[] args)
     {
-        OrderedAndUnordered.run(args);
+        DistinctEx.run(args);
     }
 }
