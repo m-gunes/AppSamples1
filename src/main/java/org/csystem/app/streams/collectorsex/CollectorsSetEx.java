@@ -1,29 +1,22 @@
 package org.csystem.app.streams.collectorsex;
 
 import com.karandev.io.util.console.Console;
-import lombok.extern.slf4j.Slf4j;
 import org.csystem.util.datasource.factory.ProductFactory;
 
 import java.io.IOException;
 import java.util.stream.Collectors;
 
 import static com.karandev.io.util.console.CommandLineArgs.checkLengthEquals;
-import static java.util.stream.Collectors.toList;
-import static java.util.stream.Collectors.toUnmodifiableList;
 
-@Slf4j
-public class CollectorsEx {
+public class CollectorsSetEx {
     private static void dataExistCallback(ProductFactory productFactory)
     {
-        var products = productFactory.PRODUCTS.stream()
-                .distinct()
-                .sorted((p1, p2) -> p2.getStock() - p1.getStock())
-                // .collect(toList()); // Collectors.toList
-                // .collect(toUnmodifiableList()); // Collectors.toUnmodifiableList
-                .toList();
+        var product = productFactory.PRODUCTS.stream()
+                .filter(p -> p.getStock() > 0)
+//                .collect(Collectors.toSet())
+                .collect(Collectors.toUnmodifiableSet());
 
-
-        products.forEach(Console::writeLine);
+        product.forEach(Console::writeLine);
     }
 
     public static void run(String[] args)
@@ -31,7 +24,7 @@ public class CollectorsEx {
         try {
             checkLengthEquals(args.length, 1, "Wrong number of arguments");
             ProductFactory.loadFromTextFile(args[0])
-                    .ifPresentOrElse(CollectorsEx::dataExistCallback,
+                    .ifPresentOrElse(CollectorsSetEx::dataExistCallback,
                             () -> Console.Error.writeLine("Data not exist!..."));
         }
         catch (IOException e) {
