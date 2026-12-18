@@ -3,7 +3,7 @@ package org.csystem.app.streams;
 import com.karandev.io.util.console.Console;
 import lombok.extern.slf4j.Slf4j;
 import org.csystem.app.utils.ObjectArrayGenerator;
-import org.csystem.util.datasource.factory.NameFactory;
+import org.csystem.util.datasource.factory.TextFactory;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -17,7 +17,7 @@ public class StreamToArray {
     {
         try {
             checkLengthEquals(args.length, 2, "Wrong number of arguments");
-            var names = NameFactory.loadFromTextFile(args[0]).NAMES;
+            var names = TextFactory.loadFromTextFile(args[0]).LINES;
             var namesArray = names.stream()
                     .filter(n -> n.contains(args[1]))
                     .toArray();
@@ -37,7 +37,7 @@ public class StreamToArray {
     {
         try {
             checkLengthEquals(args.length, 2, "Wrong number of arguments");
-            var names = NameFactory.loadFromTextFile(args[0]).NAMES;
+            var names = TextFactory.loadFromTextFile(args[0]).LINES;
             var namesArray = names.stream()
                     .filter(n -> n.contains(args[1]))
                     .toArray();
@@ -58,7 +58,7 @@ public class StreamToArray {
     {
         try {
             checkLengthEquals(args.length, 2, "Wrong number of arguments");
-            var names = NameFactory.loadFromTextFile(args[0]).NAMES;
+            var names = TextFactory.loadFromTextFile(args[0]).LINES;
             var namesArray = names.stream()
                     .filter(s -> s.contains(args[1]))
                     .toArray(String[]::new);
